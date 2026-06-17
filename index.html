@@ -1,70 +1,197 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Curso de Informática | E. E. Itália Cautieiro Franco</title>
-    <style>
-        /* --- ESTILOS CSS --- */
-        :root {
-            --primary-color: #0056b3;
-            --secondary-color: #f8f9fa;
-            --text-color: #333;
-            --accent-color: #ffc107;
-        }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Meu Primeiro Site no GitHub Pages</title>
 
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-        }
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family: Arial, sans-serif;
+}
 
-        body {
-            color: var(--text-color);
-            line-height: 1.6;
-        }
+body{
+    background:#f4f4f4;
+    color:#333;
+}
 
-        /* Cabecalho e Navegacao */
-        header {
-            background-color: var(--primary-color);
-            color: white;
-            padding: 1rem 5%;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            position: sticky;
-            top: 0;
-            z-index: 1000;
-            box-shadow: 0 2px 5px rgba(0,0,0,0.2);
-        }
+header{
+    background:#0077cc;
+    color:white;
+    text-align:center;
+    padding:40px;
+}
 
-        header h1 {
-            font-size: 1.5rem;
-        }
+nav{
+    background:#005fa3;
+    padding:15px;
+    text-align:center;
+}
 
-        nav ul {
-            list-style: none;
-            display: flex;
-            gap: 1.5rem;
-        }
+nav a{
+    color:white;
+    text-decoration:none;
+    margin:0 15px;
+    font-weight:bold;
+}
 
-        nav ul li a {
-            color: white;
-            text-decoration: none;
-            font-weight: 500;
-            transition: color 0.3s;
-        }
+nav a:hover{
+    color:#ffd700;
+}
 
-        nav ul li a:hover {
-            color: var(--accent-color);
-        }
+.container{
+    width:90%;
+    max-width:1200px;
+    margin:auto;
+    padding:20px;
+}
 
-        /* Menu Mobile */
-        .menu-toggle {
-            display: none;
-            cursor: pointer;
-            font-size: 1.5rem;
-        }
+.cards{
+    display:flex;
+    flex-wrap:wrap;
+    gap:20px;
+    margin-top:20px;
+}
 
-        /* Sec
+.card{
+    flex:1;
+    min-width:250px;
+    background:white;
+    padding:20px;
+    border-radius:10px;
+    box-shadow:0 2px 8px rgba(0,0,0,0.1);
+}
+
+.card h3{
+    margin-bottom:10px;
+    color:#0077cc;
+}
+
+form{
+    background:white;
+    padding:20px;
+    border-radius:10px;
+    margin-top:20px;
+}
+
+input, textarea{
+    width:100%;
+    padding:10px;
+    margin:10px 0;
+    border:1px solid #ccc;
+    border-radius:5px;
+}
+
+button{
+    background:#0077cc;
+    color:white;
+    border:none;
+    padding:10px 20px;
+    cursor:pointer;
+    border-radius:5px;
+}
+
+button:hover{
+    background:#005fa3;
+}
+
+footer{
+    margin-top:40px;
+    background:#333;
+    color:white;
+    text-align:center;
+    padding:20px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>Meu Primeiro Site</h1>
+    <p>Hospedado gratuitamente no GitHub Pages</p>
+</header>
+
+<nav>
+    <a href="#inicio">Início</a>
+    <a href="#sobre">Sobre</a>
+    <a href="#servicos">Serviços</a>
+    <a href="#contato">Contato</a>
+</nav>
+
+<div class="container">
+
+    <section id="inicio">
+        <h2>Bem-vindo!</h2>
+        <p>
+            Este é um site de demonstração criado para testar a publicação
+            no GitHub Pages.
+        </p>
+    </section>
+
+    <section id="sobre">
+        <h2>Sobre</h2>
+        <p>
+            Este projeto utiliza HTML, CSS e JavaScript em uma única página.
+        </p>
+    </section>
+
+    <section id="servicos">
+        <h2>Serviços</h2>
+
+        <div class="cards">
+            <div class="card">
+                <h3>Desenvolvimento Web</h3>
+                <p>Criação de sites modernos e responsivos.</p>
+            </div>
+
+            <div class="card">
+                <h3>Programação</h3>
+                <p>Aulas e treinamentos em programação.</p>
+            </div>
+
+            <div class="card">
+                <h3>Suporte Técnico</h3>
+                <p>Auxílio em informática e tecnologia.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="contato">
+        <h2>Contato</h2>
+
+        <form onsubmit="enviarFormulario(event)">
+            <input type="text" placeholder="Seu nome" required>
+
+            <input type="email" placeholder="Seu e-mail" required>
+
+            <textarea rows="5" placeholder="Digite sua mensagem"></textarea>
+
+            <button type="submit">Enviar</button>
+        </form>
+
+        <p id="mensagem" style="margin-top:15px;font-weight:bold;"></p>
+    </section>
+
+</div>
+
+<footer>
+    <p>&copy; 2026 - Site de Teste GitHub Pages</p>
+</footer>
+
+<script>
+function enviarFormulario(event){
+    event.preventDefault();
+
+    document.getElementById("mensagem").innerHTML =
+        "Mensagem enviada com sucesso!";
+
+    event.target.reset();
+}
+</script>
+
+</body>
+</html>
